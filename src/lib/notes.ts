@@ -76,7 +76,13 @@ export async function getMyNotes(
         where("ownerUsername", "==", username),
       ),
     ),
-    getDocs(query(col, where("sharedWith", "array-contains", username))),
+    getDocs(
+      query(
+        col,
+        where("scope", "==", "shared"),
+        where("sharedWith", "array-contains", username),
+      ),
+    ),
     department
       ? getDocs(
           query(
